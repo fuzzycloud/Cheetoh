@@ -1,0 +1,1 @@
+{% for comment in comments %}<article class="py-5 border-b border-base-300"><p class="font-semibold">{{ comment.commenter }}</p><p class="whitespace-pre-wrap break-words mt-2 leading-relaxed">{{ comment.body }}</p></article>{% else %}<p class="text-base-content/65">No comments yet. Start the conversation.</p>{% endfor %}

@@ -1,0 +1,1 @@
+<nav class="flex items-center justify-between gap-4 mt-8" aria-label="Pagination">{% if page > 1 %}<a class="btn btn-outline btn-sm" href="?page={{ page - 1 }}">Previous page</a>{% endif %}<span class="text-sm text-base-content/65">Page {{ page }}</span>{% if has_next %}<a class="btn btn-outline btn-sm" href="?page={{ page + 1 }}">Next page</a>{% endif %}</nav>

@@ -7,7 +7,7 @@ on:
   pull_request:
 
 env:
-  RUST_TOOLCHAIN: stable
+  RUST_TOOLCHAIN: "1.98.0"
   TOOLCHAIN_PROFILE: minimal
 
 jobs:
@@ -100,3 +100,18 @@ jobs:
           REDIS_URL: redis://localhost:${{job.services.redis.ports[6379]}}
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres_test
           
+
+  assets:
+    name: Verify compiled CSS
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:css
+      - run: git diff --exit-code -- assets/static/app.css

@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@source "../views";
+@plugin "daisyui" {
+  themes: corporate --default;
+}
+@theme {
+  --font-sans: "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
+}
