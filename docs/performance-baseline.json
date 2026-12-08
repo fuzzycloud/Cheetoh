@@ -1,0 +1,28 @@
+{
+  "elapsed_seconds": 10.002,
+  "successful_requests": 46770,
+  "errors": 0,
+  "successful_requests_per_second": 4676.27,
+  "latency_ms": {
+    "p50": 1.5114170000742888,
+    "p95": 3.4045089996652678,
+    "p99": 5.148819998794352
+  },
+  "url": "http://localhost:5150/articles/1",
+  "concurrency": 8,
+  "duration_seconds": 10.0,
+  "warmup_seconds": 2.0,
+  "idle_rss_kib": 45936,
+  "loaded_peak_rss_kib": 48556,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "logical_cpus": 20,
+  "client": "Python stdlib threaded persistent HTTP; same host, closed-loop, may be client-limited",
+  "measured_date": "2026-12-08",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700K",
+  "system_ram_kib": 31840628,
+  "rustc": "1.98.0 (88d9e12ae 2026-08-18)",
+  "build": "cargo build --locked --release -j 4",
+  "config": "development (debug logging, one SQLite connection)",
+  "dataset": "3 seeded articles (1 public, 1 private, 1 archived), 1 public sample comment",
+  "runtime_processes": "one Rust application; SQLite embedded; browser and load generator are test clients"
+}

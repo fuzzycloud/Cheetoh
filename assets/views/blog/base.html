@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-theme="corporate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }} | Cheetoh</title><meta name="description" content="A small journal for ideas worth keeping."><link rel="stylesheet" href="/static/app.css">{{ csrf_meta_tags() }}</head>
+<body class="min-h-screen bg-base-200 text-base-content antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 btn btn-primary z-50">Skip to content</a>
+<header class="bg-base-100 border-b border-base-300"><nav class="navbar max-w-6xl mx-auto px-5 gap-4" aria-label="Main navigation"><a class="font-black text-2xl tracking-tight mr-auto" href="/">Cheetoh<span class="text-primary">.</span></a><a class="btn btn-ghost btn-sm" href="/">Journal</a>{% if user %}<a class="btn btn-ghost btn-sm" href="/manage">Your writing</a><form method="post" action="/sign-out">{{ csrf_field() }}<button class="btn btn-outline btn-sm">Sign out</button></form>{% else %}<a class="btn btn-outline btn-sm" href="/sign-in">Sign in</a>{% endif %}</nav></header>
+<main id="main" class="max-w-6xl mx-auto px-5 py-10 md:py-16">{% block content %}{% endblock content %}</main>
+<footer class="max-w-6xl mx-auto px-5 py-8 border-t border-base-300 flex flex-wrap justify-between gap-2 text-sm text-base-content/70"><span>Cheetoh. A place for thoughtful writing.</span><a class="link link-hover" href="/">Back to journal</a></footer>
+</body></html>

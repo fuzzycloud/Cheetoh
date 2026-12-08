@@ -1,0 +1,13 @@
+{
+  "name": "cheetoh-assets",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i assets/styles/app.css -o assets/static/app.css --minify",
+    "watch:css": "tailwindcss -i assets/styles/app.css -o assets/static/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "daisyui": "^5.0.0"
+  }
+}
