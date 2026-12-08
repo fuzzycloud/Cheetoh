@@ -21,4 +21,5 @@ target/
 *.sqlite-wal
 
 .superpowers/
+.serena/
 node_modules/
