@@ -45,3 +45,5 @@ No `.git/hooks/pre-commit` exists at inspection. Builds are serialized and cappe
 - The public blog uses Tera, not the React splash (`src/initializers/view_engine.rs`, milestone #40).
 - Authentication JSON APIs remain independent of browser cookie authentication (`src/controllers/auth.rs`).
 - Product behavior is governed by `docs/product.md` and GitHub milestone 1; placement follows the table above.
+
+- Tailwind scans only `assets/views/` via `source(none)` plus an explicit source. Unrelated local files must not change generated CSS (`assets/styles/app.css`).
