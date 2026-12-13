@@ -38,4 +38,4 @@ ln -s site Cheetoh
 
 Open `http://localhost:8080/Cheetoh/`. Remove the preview symlink with `rm Cheetoh` when finished. The generated directory and preview symlink are ignored by Git.
 
-The build reads `README.md` and the selected pages in `docs/` directly. Update those files rather than generated HTML. The page list and link rewriting live in `scripts/build-docs.mjs`; styling lives in `docs/site.css`. New pages must be added to the page list. Repository-only documents remain on GitHub.
+The build reads `docs/index.md` for the project homepage, `README.md` for the getting-started guide, and the selected pages in `docs/` directly. Update those files rather than generated HTML. The page list, section outlines, and link rewriting live in `scripts/build-docs.mjs`; styling lives in `docs/site.css`, and local artwork in `docs/images/`. New pages must be added to the page list. Repository-only documents remain on GitHub.

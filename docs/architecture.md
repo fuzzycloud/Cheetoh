@@ -1,6 +1,6 @@
 ---
 governs:
-  paths: ["src/**", "migration/**", "tests/**", "assets/**", "frontend/**", "Cargo.toml", ".github/**", "scripts/**", "package.json", "package-lock.json", "docs/site.css", "docs/github-actions.md", "docs/colophon.md"]
+  paths: ["src/**", "migration/**", "tests/**", "assets/**", "frontend/**", "Cargo.toml", ".github/**", "scripts/**", "package.json", "package-lock.json", "docs/site.css", "docs/index.md", "docs/images/**", "docs/github-actions.md", "docs/colophon.md"]
   shapes: [placement, build-constraints]
   verify: source
 ---
@@ -30,7 +30,7 @@ Derived from `.github/workflows/ci.yaml`, with build parallelism capped for this
 - `cargo test --locked --all-features -j 4`
 - `cargo build --locked -j 4`
 - `npm ci && npm run build:css` and verify `assets/static/app.css` is unchanged (asset CI job).
-- `npm run build:docs` builds seven static documentation pages and checks published links/anchors (documentation workflow).
+- `npm run build:docs` builds eight static documentation pages and checks published links/anchors (documentation workflow).
 
 ## Build constraints
 
@@ -49,3 +49,4 @@ No `.git/hooks/pre-commit` exists at inspection. Builds are serialized and cappe
 - Product behavior is governed by `docs/product.md` and GitHub milestone 1; placement follows the table above.
 
 - Tailwind scans only `assets/views/` via `source(none)` plus an explicit source. Unrelated local files must not change generated CSS (`assets/styles/app.css`).
+- The docs homepage is `docs/index.md`; the setup guide renders `README.md` at `/Cheetoh/getting-started/`. The static builder generates section outlines and adjacent-page navigation from the same page list (`scripts/build-docs.mjs`). The original cheetah illustration is a checked-in asset under `docs/images/`, served locally without external image requests.
