@@ -53,3 +53,9 @@ governs:
 - **Context:** The user requested GitHub documentation, Actions, and a colophon following Chabarkhi's example.
 - **Decision:** Render the existing Markdown with a build-time Marked dependency and a shared static HTML/CSS layout. Publish through GitHub Actions after merging to `main`, with read-only build checks on pull requests. Keep the colophon editorial and credit Fuzzy Cloud and Kunjan Dalal. No browser JavaScript, remote fonts, analytics, or third-party assets.
 - **Rejected:** A separate documentation framework and duplicated copies of the existing guides for a seven-page site.
+
+## 2026-12-13 — Give the docs a project identity
+
+- **Context:** The user found the first documentation design too plain and explained that Cheetoh's name refers to speed, explicitly inviting original imagery.
+- **Decision:** Add a dedicated homepage with a generated running-cheetah illustration, measured performance with visible caveats, publishing flow, and quick start. Give reading pages persistent navigation, heading-derived outlines, and adjacent-page links. Keep the static build and system fonts; imagery is checked in and served locally.
+- **Rejected:** Treating the README as the landing page or introducing a client framework solely for visual design.

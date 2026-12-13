@@ -22,6 +22,8 @@ Small memory use and quick responses are goals worth measuring. The [performance
 
 ## About these pages
 
+The name is a hint: Cheetoh is built with speed in mind. The documentation's running cheetah was created with OpenAI image generation for this project. Its cobalt trails carry that idea into the homepage; the reading pages use the same blue more quietly for navigation and links. The illustration is served from this repository.
+
 This documentation is built from the repository's Markdown with Marked and published by GitHub Actions to GitHub Pages. It serves static HTML and CSS, uses system fonts, and includes no analytics, browser JavaScript, or third-party asset requests. The source documents stay readable on GitHub too.
 
 Read the [architecture](architecture.md), follow the [decisions](decisions.md), or [report an issue](https://github.com/fuzzycloud/Cheetoh/issues). The reasoning belongs beside the code.

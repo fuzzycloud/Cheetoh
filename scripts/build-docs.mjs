@@ -8,7 +8,8 @@ const origin = 'https://fuzzycloud.github.io';
 const base = '/Cheetoh/';
 const output = 'site';
 const pages = [
-  ['README.md', '', 'Get started', 'Run a small Rust blog with articles, comments, and protected author tools.'],
+  ['docs/index.md', '', 'Overview', 'A small Rust blog built for speed. Explore Cheetoh, its architecture, and measured performance.'],
+  ['README.md', 'getting-started', 'Get started', 'Run a small Rust blog with articles, comments, and protected author tools.'],
   ['docs/architecture.md', 'architecture', 'Architecture', 'How the application is organized and checked.'],
   ['docs/product.md', 'product', 'Scope', 'The purpose and boundaries of this experimental blog.'],
   ['docs/performance.md', 'performance', 'Performance', 'Measured latency, throughput, memory, and the limits of the benchmark.'],
@@ -21,9 +22,14 @@ const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await copyFile('docs/site.css', `${output}/styles.css`);
+await mkdir(`${output}/images`, { recursive: true });
+await copyFile('docs/images/cheetah-sprint.webp', `${output}/images/cheetah-sprint.webp`);
 await copyFile('docs/performance-baseline.json', `${output}/performance-baseline.json`);
 
 for (const [source, slug, title, description] of pages) {
+  const home = slug === '';
+  const headings = [];
+  const ids = new Map();
   const markdown = (await readFile(source, 'utf8')).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
   const parser = new Marked({
     walkTokens(token) {
@@ -37,20 +43,29 @@ for (const [source, slug, title, description] of pages) {
     renderer: {
       heading({ tokens, depth }) {
         const text = this.parser.parseInline(tokens);
-        const id = text.replace(/<[^>]*>/g, '').toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+        const stem = text.replace(/<[^>]*>/g, '').toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+        const count = ids.get(stem) ?? 0;
+        ids.set(stem, count + 1);
+        const id = count ? `${stem}-${count}` : stem;
+        if (depth === 2) headings.push({ id, text });
         return `<h${depth} id="${id}">${text}</h${depth}>\n`;
       },
     },
   });
+  const content = parser.parse(markdown);
   const navigation = pages.map(([file, , label]) => `<a href="${routes.get(file)}"${file === source ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const outline = headings.map(({ id, text }) => `<a href="#${id}">${text}</a>`).join('');
+  const currentIndex = pages.findIndex(([file]) => file === source);
+  const adjacent = [pages[currentIndex - 1], pages[currentIndex + 1]].map((page, index) => page
+    ? `<a href="${routes.get(page[0])}"><span>${index ? 'Next page' : 'Previous page'}</span><strong>${page[2]}</strong></a>` : '<span></span>').join('');
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · Cheetoh</title><meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${origin}${routes.get(source)}"><link rel="stylesheet" href="${base}styles.css">
-</head><body><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="${base}">Cheetoh<span>A small Rust blog</span></a><a href="${repository}">Source on GitHub ↗</a></header>
-<div class="layout"><nav aria-label="Documentation">${navigation}</nav><main id="main">${parser.parse(markdown)}</main></div>
-<footer>Made by <a href="https://fuzzycloud.in/">Fuzzy Cloud</a> and <a href="https://kunjan.in/">Kunjan Dalal</a>. <a href="${repository}/blob/main/${source}">Edit this page</a></footer>
+</head><body class="${home ? 'home' : 'document'}"><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="${base}">Cheetoh<span class="brand-note">Built for speed.</span></a><div class="header-links"><a href="${base}getting-started/">Documentation</a><a href="${repository}" class="source-link">GitHub <span aria-hidden="true">↗</span></a></div></div></header>
+${home ? `<main id="main" class="home-main">${content}</main>` : `<div class="docs-layout"><aside class="sidebar"><p class="nav-caption">Cheetoh docs</p><nav aria-label="Documentation">${navigation}</nav><a class="sidebar-note" href="${base}colophon/">A Rust experiment.<br>A nod to Rails.</a></aside><main id="main" class="article"><div class="page-context"><a href="${base}">Documentation</a><span aria-hidden="true">/</span><span>${title}</span></div><article>${content}</article><nav class="page-navigation" aria-label="Adjacent pages">${adjacent}</nav><a class="edit-link" href="${repository}/blob/main/${source}">Edit this page on GitHub</a></main><aside class="outline"><p class="nav-caption">On this page</p><nav aria-label="On this page">${outline}</nav></aside></div>`}
+<footer class="site-footer"><div><a class="footer-brand" href="${base}">Cheetoh</a><p>A small blog. A complete experiment.</p></div><p>Made by <a href="https://fuzzycloud.in/">Fuzzy Cloud</a><br>and <a href="https://kunjan.in/">Kunjan Dalal</a>.</p><a href="${base}colophon/">The story behind it</a></footer>
 </body></html>`;
   const directory = path.join(output, slug);
   await mkdir(directory, { recursive: true });
