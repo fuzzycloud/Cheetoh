@@ -2,6 +2,8 @@
 
 A small, working blog and comments application built with Loco. It follows the classic [Rails blog tutorial](https://guides.rubyonrails.org/v7.1/getting_started.html): models, migrations, resourceful controllers, reusable views, validation, associations, and protected editing, expressed in Rust.
 
+[Documentation](https://fuzzycloud.github.io/Cheetoh/) · [GitHub Actions](https://github.com/fuzzycloud/Cheetoh/actions) · [Colophon](docs/colophon.md)
+
 Authors can write private drafts, publish, archive, edit, delete, and moderate comments. Readers can browse public articles and leave comments. The interface works without JavaScript.
 
 ## Run locally

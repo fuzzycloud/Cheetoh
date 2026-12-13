@@ -1,0 +1,28 @@
+:root { color-scheme: light dark; --paper: light-dark(oklch(99% 0 0), oklch(19% 0.01 255)); --ink: light-dark(oklch(25% 0.015 255), oklch(92% 0.01 255)); --muted: light-dark(oklch(46% 0.02 255), oklch(73% 0.02 255)); --accent: light-dark(oklch(44% 0.15 255), oklch(78% 0.10 255)); --line: light-dark(oklch(88% 0.01 255), oklch(35% 0.02 255)); font-family: system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+* { box-sizing: border-box; }
+body { max-width: 1200px; margin: auto; padding: 0 2rem; line-height: 1.75; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.brand { font-size: 1.65rem; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -.04em; }
+.brand span { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; letter-spacing: normal; }
+.layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; padding: 3rem 0; }
+nav { display: flex; flex-direction: column; align-items: start; gap: .7rem; }
+nav a { text-decoration: none; }
+nav [aria-current] { font-weight: 750; text-decoration: underline; }
+main { min-width: 0; max-width: 78ch; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.025em; scroll-margin-top: 1rem; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
+h2 { margin-top: 2.5rem; font-size: 1.5rem; }
+pre { padding: 1.1rem; border: 1px solid var(--line); border-radius: .3rem; overflow-x: auto; line-height: 1.5; }
+code { font-family: ui-monospace, monospace; font-size: .88em; overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .94rem; }
+td, th { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+li + li { margin-top: .4rem; }
+footer { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+footer a:last-child { margin-left: 1rem; }
+.skip { position: absolute; top: -10rem; background: var(--paper); padding: .5rem; }
+.skip:focus { top: .5rem; }
+@media (max-width: 720px) { body { padding: 0 1.2rem; } header { gap: 1rem; font-size: .85rem; } .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 1.5rem; } nav { flex-direction: row; flex-wrap: wrap; column-gap: 1.2rem; font-size: .9rem; } }

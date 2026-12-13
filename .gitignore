@@ -22,3 +22,7 @@ target/
 
 .superpowers/
 node_modules/
+
+# Generated documentation and local project-path preview
+/site/
+/Cheetoh
