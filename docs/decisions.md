@@ -47,3 +47,9 @@ governs:
 - **Context:** Fresh review found a publication-check/insert race and URL-encoding overhead exceeding the form cap for valid CJK text.
 - **Decision:** Insert guest comments conditionally on public article visibility in one parameterized SQL statement. Permit bounded 2 MB form payloads for the 100,000-character article limit, validate Unicode whitespace in models, and preserve other fields when inputs are omitted.
 - **Rejected:** An application-only pre-insert visibility check; a byte cap smaller than valid advertised content.
+
+## 2026-12-13 — Static documentation on GitHub Pages
+
+- **Context:** The user requested GitHub documentation, Actions, and a colophon following Chabarkhi's example.
+- **Decision:** Render the existing Markdown with a build-time Marked dependency and a shared static HTML/CSS layout. Publish through GitHub Actions after merging to `main`, with read-only build checks on pull requests. Keep the colophon editorial and credit Fuzzy Cloud and Kunjan Dalal. No browser JavaScript, remote fonts, analytics, or third-party assets.
+- **Rejected:** A separate documentation framework and duplicated copies of the existing guides for a seven-page site.

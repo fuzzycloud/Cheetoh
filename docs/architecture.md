@@ -1,6 +1,6 @@
 ---
 governs:
-  paths: ["src/**", "migration/**", "tests/**", "assets/**", "frontend/**", "Cargo.toml", ".github/**", "scripts/**", "package.json", "package-lock.json"]
+  paths: ["src/**", "migration/**", "tests/**", "assets/**", "frontend/**", "Cargo.toml", ".github/**", "scripts/**", "package.json", "package-lock.json", "docs/site.css", "docs/github-actions.md", "docs/colophon.md"]
   shapes: [placement, build-constraints]
   verify: source
 ---
@@ -19,6 +19,7 @@ governs:
 | Compiled UI styles | `assets/styles/`, root `package.json`, `assets/static/app.css` | `package.json`, milestone #40 |
 | Existing optional React starter | `frontend/` | `frontend/package.json` |
 | Dependencies | `Cargo.toml`, `migration/Cargo.toml`, `frontend/package.json` | named manifests |
+| Static documentation | Existing Markdown, `scripts/build-docs.mjs`, `docs/site.css`; generated `site/` is ignored | `package.json`, `.github/workflows/docs.yaml` |
 
 ## Gate commands
 
@@ -29,6 +30,7 @@ Derived from `.github/workflows/ci.yaml`, with build parallelism capped for this
 - `cargo test --locked --all-features -j 4`
 - `cargo build --locked -j 4`
 - `npm ci && npm run build:css` and verify `assets/static/app.css` is unchanged (asset CI job).
+- `npm run build:docs` builds seven static documentation pages and checks published links/anchors (documentation workflow).
 
 ## Build constraints
 

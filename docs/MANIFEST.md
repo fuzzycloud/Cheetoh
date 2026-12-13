@@ -6,7 +6,7 @@ Generated from each doc's `governs:` frontmatter. Do not hand-edit the block bel
 
 | Doc | Governs paths | Shapes | Verify | Status |
 |---|---|---|---|---|
-| `architecture.md` | `src/**`, `migration/**`, `tests/**`, `assets/**`, `frontend/**`, `Cargo.toml`, `.github/**`, `scripts/**`, `package.json`, `package-lock.json` | `placement`, `build-constraints` | source | — |
+| `architecture.md` | `src/**`, `migration/**`, `tests/**`, `assets/**`, `frontend/**`, `Cargo.toml`, `.github/**`, `scripts/**`, `package.json`, `package-lock.json`, `docs/site.css`, `docs/github-actions.md`, `docs/colophon.md` | `placement`, `build-constraints` | source | — |
 | `decisions.md` | — | `decisions` | source | — |
 | `product.md` | — | `product` | ask | — |
 

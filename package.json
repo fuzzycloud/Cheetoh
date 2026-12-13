@@ -2,12 +2,14 @@
   "name": "cheetoh-assets",
   "private": true,
   "scripts": {
+    "build:docs": "node scripts/build-docs.mjs",
     "build:css": "tailwindcss -i assets/styles/app.css -o assets/static/app.css --minify",
     "watch:css": "tailwindcss -i assets/styles/app.css -o assets/static/app.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.0.0",
-    "tailwindcss": "^4.0.0",
-    "daisyui": "^5.0.0"
+    "daisyui": "^5.0.0",
+    "marked": "18.4.1",
+    "tailwindcss": "^4.0.0"
   }
 }
